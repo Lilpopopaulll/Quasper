@@ -1,0 +1,18 @@
+{
+  "name": "quasper",
+  "productName": "Quasper",
+  "version": "0.1.0",
+  "description": "Appli de bureau Windows en arrière-plan : capture l'écran, demande à Claude de résoudre le QCM et affiche la réponse dans une mini-fenêtre.",
+  "repository": "https://github.com/Lilpopopaulll/Quasper",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "install-app": "powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}
