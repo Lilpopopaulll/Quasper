@@ -1,6 +1,7 @@
 'use strict';
 // Quasper : appli de fond (tray). Ctrl+M analyse l'écran, Ctrl+I affiche/masque la réponse.
 
+const fs = require('fs');
 const path = require('path');
 const {
   app, Tray, Menu, nativeImage, globalShortcut, desktopCapturer, screen, Notification,
@@ -9,13 +10,18 @@ const { PROMPT, parseAnswer } = require('./answer');
 const { runClaude } = require('./claude');
 const { trayIconBitmap, SIZE } = require('./icon');
 const settingsStore = require('./settings');
-const { pickModel, AUTO_THRESHOLD } = require('./model');
+const { pickModel } = require('./model');
 const { loadCourses, buildContext } = require('./courses');
 const { createOverlay } = require('./overlay');
 
-if (!app.requestSingleInstanceLock()) {
+// « Quitter Quasper.vbs » relance l'appli avec --quit : l'instance en cours se ferme.
+const QUIT_ARG = '--quit';
+if (!app.requestSingleInstanceLock() || process.argv.includes(QUIT_ARG)) {
   app.quit();
 }
+app.on('second-instance', (_event, argv) => {
+  if (argv.includes(QUIT_ARG)) app.quit();
+});
 
 // Pas de fenêtre ouverte : on reste en vie.
 app.on('window-all-closed', () => { /* rien */ });
@@ -27,17 +33,8 @@ let settingsFile = '';
 let busy = false;
 let hasAnswer = false;
 let userHidden = false; // masqué par Ctrl+I : rien ne réaffiche la fenêtre à part Ctrl+I
-let status = 'Prêt';
 let shortcutProblems = [];
 let courseContext = ''; // fiches de cours, chargées une fois au démarrage
-
-function modelLine() {
-  const now = Date.now();
-  const used = pickModel(settings.model, settings.quota, now);
-  const q = settings.quota;
-  const quotaText = q && q.resetAt > now ? Math.round(q.ratio * 100) + ' %' : '?';
-  return `Modèle : ${used}${settings.model === 'auto' ? ' (auto)' : ''} · quota 5 h : ${quotaText}`;
-}
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -45,68 +42,12 @@ function notify(title, body) {
   try { new Notification({ title, body }).show(); } catch { /* ignoré */ }
 }
 
-function loginArgs() {
-  return app.isPackaged ? [] : [app.getAppPath()];
-}
-
-function isLoginEnabled() {
+// Le menu n'affiche pas les erreurs : la dernière est gardée dans %APPDATA%\Quasper\erreur.txt.
+function logError(message) {
   try {
-    return app.getLoginItemSettings({ path: process.execPath, args: loginArgs() }).openAtLogin;
-  } catch {
-    return false;
-  }
-}
-
-function updateTray() {
-  if (!tray) return;
-  // Infobulle : uniquement le nom (demande de Paul). L'état passe dans le menu (clic droit).
-  tray.setToolTip('Quasper');
-  const infos = [];
-  if (status) infos.push(status);
-  infos.push(modelLine());
-  if (shortcutProblems.length) infos.push('Raccourci indisponible : ' + shortcutProblems.join(', '));
-
-  const menu = Menu.buildFromTemplate([
-    ...infos.map((t) => ({ label: t.slice(0, 120), enabled: false })),
-    ...(infos.length ? [{ type: 'separator' }] : []),
-    { label: 'Analyser l\'écran (Ctrl+M ou Alt+X)', click: () => analyze(), enabled: !busy },
-    { label: 'Afficher / masquer (Ctrl+I ou Alt+W)', click: () => toggleOverlay() },
-    { type: 'separator' },
-    {
-      label: 'Modèle',
-      submenu: settingsStore.MODELS.map((m) => ({
-        label: m === 'auto' ? `auto (opus, sonnet dès ${Math.round(AUTO_THRESHOLD * 100)} %)` : m,
-        type: 'radio',
-        checked: settings.model === m,
-        click: () => {
-          settings.model = m;
-          settingsStore.save(settingsFile, settings);
-          updateTray();
-        },
-      })),
-    },
-    {
-      label: 'Lancer au démarrage de Windows',
-      type: 'checkbox',
-      checked: isLoginEnabled(),
-      click: (item) => {
-        app.setLoginItemSettings({
-          openAtLogin: item.checked,
-          path: process.execPath,
-          args: loginArgs(),
-        });
-        updateTray();
-      },
-    },
-    { type: 'separator' },
-    { label: 'Quitter', click: () => app.quit() },
-  ]);
-  tray.setContextMenu(menu);
-}
-
-function setStatus(s) {
-  status = s;
-  updateTray();
+    fs.writeFileSync(path.join(app.getPath('userData'), 'erreur.txt'),
+      `${new Date().toLocaleString('fr-FR')} : ${message}\n`, 'utf8');
+  } catch { /* non bloquant */ }
 }
 
 async function captureScreen() {
@@ -131,7 +72,6 @@ async function present(value) {
 async function analyze() {
   if (busy) return;
   busy = true;
-  setStatus('Analyse…');
   let png;
   try {
     const wasVisible = overlay.isVisible();
@@ -163,18 +103,15 @@ async function analyze() {
     hasAnswer = true;
     if (res.found) {
       await present(res.display);
-      setStatus(`Dernière réponse (${model}) : ` + res.display.replace(/\n/g, ' | '));
     } else {
       await present('∅');
-      setStatus('Aucun QCM détecté');
     }
   } catch (e) {
     hasAnswer = true;
     await present('!');
-    setStatus('Erreur : ' + (e && e.message ? e.message : String(e)));
+    logError(e && e.message ? e.message : String(e));
   } finally {
     busy = false;
-    updateTray();
   }
 }
 
@@ -218,8 +155,10 @@ app.whenReady().then(() => {
     width: SIZE, height: SIZE, scaleFactor: 2.0,
   });
   tray = new Tray(icon);
+  // Menu minimaliste : le nom et « Prêt », l'utilisation est dans le README.
+  tray.setToolTip('Quasper');
+  tray.setContextMenu(Menu.buildFromTemplate([{ label: 'Quasper · Prêt', enabled: false }]));
   registerShortcuts();
-  updateTray();
 });
 
 app.on('will-quit', () => {

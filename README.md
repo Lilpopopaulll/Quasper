@@ -8,7 +8,7 @@ Pas de fenêtre au démarrage, pas d'icône dans la barre des tâches : seulemen
 
 - `…` : analyse en cours
 - `∅` : aucun QCM détecté sur l'écran
-- `!` : erreur (le détail est en haut du menu clic droit de l'icône)
+- `!` : erreur (le détail est dans `%APPDATA%\Quasper\erreur.txt`)
 - `–` : aucune réponse pour l'instant
 
 ## Prérequis
@@ -45,19 +45,15 @@ Ensuite, pour relancer Quasper un autre jour : menu Démarrer > « Quasper » (o
 
 - **Ctrl+M** ou **Alt+X** : capture l'écran sous le curseur, l'envoie à Claude, affiche la réponse. Une ligne par question.
 - **Ctrl+I** ou **Alt+W** : affiche ou masque la mini-fenêtre. Quand tu l'as masquée, elle le reste, même après un nouveau Ctrl+M.
-- **Clic droit sur l'icône** (près de l'horloge, parfois cachée dans la flèche `^`) :
-  - état (dernière réponse, erreur éventuelle), en grisé
-  - Analyser l'écran (Ctrl+M ou Alt+X)
-  - Afficher / masquer (Ctrl+I ou Alt+W)
-  - Modèle
-  - Lancer au démarrage de Windows
-  - Quitter
+- **Icône près de l'horloge** (parfois cachée dans la flèche `^`) : elle indique que Quasper tourne. Son menu affiche seulement « Quasper · Prêt ».
+- **Quitter** : double-clique sur `Quitter Quasper.vbs` dans le dossier de Quasper.
+- **Lancer au démarrage de Windows** : appuie sur Windows+R, tape `shell:startup`, puis copie dans ce dossier le raccourci « Quasper » (du Bureau ou du menu Démarrer).
 
 Une seule analyse à la fois : Ctrl+M est ignoré pendant qu'une analyse tourne (délai maximum 2 minutes). Les réglages sont dans `%APPDATA%\Quasper\settings.json`.
 
 ## Modèle utilisé
 
-Par défaut Quasper utilise le modèle **sonnet**. Tu peux en changer dans le menu clic droit > Modèle. Chaque analyse **consomme le quota de ton abonnement Claude** (Quasper n'utilise jamais de clé API : il passe par ta connexion Claude Code).
+Quasper utilise le modèle **sonnet**. Chaque analyse **consomme le quota de ton abonnement Claude** (Quasper n'utilise jamais de clé API : il passe par ta connexion Claude Code).
 
 ## Fiches de cours
 
@@ -71,7 +67,7 @@ cours/
 ```
 
 - Un fichier `.md` (texte simple) par chapitre.
-- Les fiches sont lues **au démarrage** : quitte Quasper (clic droit > Quitter) et relance-le après un ajout ou une modification.
+- Les fiches sont lues **au démarrage** : quitte Quasper (`Quitter Quasper.vbs`) et relance-le après un ajout ou une modification.
 - Des fiches d'exemple sont fournies dans `cours/software-engineering/`.
 
 Plus les fiches sont courtes et précises, mieux c'est : elles sont envoyées à chaque analyse.
@@ -79,16 +75,16 @@ Plus les fiches sont courtes et précises, mieux c'est : elles sont envoyées à
 ## Dépannage
 
 - **Je ne vois pas l'icône** : clique sur la flèche `^` près de l'horloge (icônes cachées). Tu peux faire glisser l'icône Quasper vers la barre pour la garder visible.
-- **La mini-fenêtre affiche `!`** : fais un clic droit sur l'icône, l'erreur est écrite en haut du menu.
+- **La mini-fenêtre affiche `!`** : ouvre `%APPDATA%\Quasper\erreur.txt` (colle ce chemin dans la barre de l'Explorateur), la dernière erreur y est écrite.
 - **« Claude Code introuvable » ou erreur de connexion** : refais l'étape 1 (installation puis `claude` et connexion). Vérifie qu'en tapant `claude` dans un terminal, il démarre sans te redemander de te connecter.
-- **« Raccourci indisponible »** : une autre appli utilise déjà un des raccourcis (Ctrl+M, Ctrl+I, Alt+X, Alt+W). Les autres continuent de marcher. Ferme-la ou change son raccourci, puis relance Quasper.
+- **« Raccourci déjà pris par une autre application »** : une autre appli utilise déjà un des raccourcis (Ctrl+M, Ctrl+I, Alt+X, Alt+W). Les autres continuent de marcher. Ferme-la ou change son raccourci, puis relance Quasper.
 - **Windows SmartScreen affiche « Windows a protégé votre ordinateur »** : clique sur « Informations complémentaires » puis « Exécuter quand même ».
 - **« L'exécution de scripts est désactivée » (ExecutionPolicy)** : lance l'installation avec `Installer Quasper.cmd` (il contourne ce réglage pour l'installeur seulement), pas en ouvrant `install.ps1` directement.
 - **L'installeur dit que Node.js est introuvable** : installe la version LTS depuis https://nodejs.org puis relance l'installeur.
 
 ## Désinstallation
 
-1. Clic droit sur l'icône : décoche « Lancer au démarrage de Windows », puis clique sur **Quitter**.
+1. Double-clique sur `Quitter Quasper.vbs`. Si tu avais activé le lancement au démarrage, retire Quasper du dossier `shell:startup` (ou désactive-le dans Paramètres > Applications > Démarrage).
 2. Supprime le dossier de Quasper.
 3. Supprime les raccourcis « Quasper » du menu Démarrer et du Bureau.
 4. Supprime le dossier `%APPDATA%\Quasper` (colle ce chemin dans la barre de l'Explorateur).
