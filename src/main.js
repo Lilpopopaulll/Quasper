@@ -69,8 +69,8 @@ function updateTray() {
   const menu = Menu.buildFromTemplate([
     ...infos.map((t) => ({ label: t.slice(0, 120), enabled: false })),
     ...(infos.length ? [{ type: 'separator' }] : []),
-    { label: 'Analyser l\'écran (Ctrl+M)', click: () => analyze(), enabled: !busy },
-    { label: 'Afficher / masquer (Ctrl+I)', click: () => toggleOverlay() },
+    { label: 'Analyser l\'écran (Ctrl+M ou Alt+X)', click: () => analyze(), enabled: !busy },
+    { label: 'Afficher / masquer (Ctrl+I ou Alt+W)', click: () => toggleOverlay() },
     { type: 'separator' },
     {
       label: 'Modèle',
@@ -193,6 +193,8 @@ function registerShortcuts() {
   const defs = [
     ['CommandOrControl+M', 'Ctrl+M', () => analyze()],
     ['CommandOrControl+I', 'Ctrl+I', () => toggleOverlay()],
+    ['Alt+X', 'Alt+X', () => analyze()],
+    ['Alt+W', 'Alt+W', () => toggleOverlay()],
   ];
   shortcutProblems = [];
   for (const [accel, label, fn] of defs) {

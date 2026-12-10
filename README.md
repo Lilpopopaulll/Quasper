@@ -43,12 +43,12 @@ Ensuite, pour relancer Quasper un autre jour : menu Démarrer > « Quasper » (o
 
 ## Utilisation
 
-- **Ctrl+M** : capture l'écran sous le curseur, l'envoie à Claude, affiche la réponse. Une ligne par question.
-- **Ctrl+I** : affiche ou masque la mini-fenêtre. Quand tu l'as masquée, elle le reste, même après un nouveau Ctrl+M.
+- **Ctrl+M** ou **Alt+X** : capture l'écran sous le curseur, l'envoie à Claude, affiche la réponse. Une ligne par question.
+- **Ctrl+I** ou **Alt+W** : affiche ou masque la mini-fenêtre. Quand tu l'as masquée, elle le reste, même après un nouveau Ctrl+M.
 - **Clic droit sur l'icône** (près de l'horloge, parfois cachée dans la flèche `^`) :
   - état (dernière réponse, erreur éventuelle), en grisé
-  - Analyser l'écran (Ctrl+M)
-  - Afficher / masquer (Ctrl+I)
+  - Analyser l'écran (Ctrl+M ou Alt+X)
+  - Afficher / masquer (Ctrl+I ou Alt+W)
   - Modèle
   - Lancer au démarrage de Windows
   - Quitter
@@ -81,7 +81,7 @@ Plus les fiches sont courtes et précises, mieux c'est : elles sont envoyées à
 - **Je ne vois pas l'icône** : clique sur la flèche `^` près de l'horloge (icônes cachées). Tu peux faire glisser l'icône Quasper vers la barre pour la garder visible.
 - **La mini-fenêtre affiche `!`** : fais un clic droit sur l'icône, l'erreur est écrite en haut du menu.
 - **« Claude Code introuvable » ou erreur de connexion** : refais l'étape 1 (installation puis `claude` et connexion). Vérifie qu'en tapant `claude` dans un terminal, il démarre sans te redemander de te connecter.
-- **« Raccourci indisponible »** : une autre appli utilise déjà Ctrl+M ou Ctrl+I. Ferme-la ou change son raccourci, puis relance Quasper.
+- **« Raccourci indisponible »** : une autre appli utilise déjà un des raccourcis (Ctrl+M, Ctrl+I, Alt+X, Alt+W). Les autres continuent de marcher. Ferme-la ou change son raccourci, puis relance Quasper.
 - **Windows SmartScreen affiche « Windows a protégé votre ordinateur »** : clique sur « Informations complémentaires » puis « Exécuter quand même ».
 - **« L'exécution de scripts est désactivée » (ExecutionPolicy)** : lance l'installation avec `Installer Quasper.cmd` (il contourne ce réglage pour l'installeur seulement), pas en ouvrant `install.ps1` directement.
 - **L'installeur dit que Node.js est introuvable** : installe la version LTS depuis https://nodejs.org puis relance l'installeur.
