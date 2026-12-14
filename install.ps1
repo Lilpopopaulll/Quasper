@@ -139,7 +139,7 @@ Write-Host '   Installation terminée !' -ForegroundColor Green
 Write-Host ''
 Info 'Pour utiliser Quasper :'
 Info ' - Cherche son icône près de l''horloge (parfois cachée dans la flèche ^ des icônes cachées).'
-Info ' - Ctrl+M ou Alt+X : analyse l''écran et affiche la réponse.'
+Info ' - Ctrl+M ou Alt+A : analyse l''écran et affiche la réponse.'
 Info ' - Ctrl+I ou Alt+W : affiche ou masque la mini-fenêtre.'
 Info ' - Pour quitter : double-clique sur « Quitter Quasper.vbs » dans ce dossier. Le reste est dans le README.'
 Write-Host ''

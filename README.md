@@ -43,7 +43,7 @@ Ensuite, pour relancer Quasper un autre jour : menu Démarrer > « Quasper » (o
 
 ## Utilisation
 
-- **Ctrl+M** ou **Alt+X** : capture l'écran sous le curseur, l'envoie à Claude, affiche la réponse. Une ligne par question.
+- **Ctrl+M** ou **Alt+A** : capture l'écran sous le curseur, l'envoie à Claude, affiche la réponse. Une ligne par question.
 - **Ctrl+I** ou **Alt+W** : affiche ou masque la mini-fenêtre. Quand tu l'as masquée, elle le reste, même après un nouveau Ctrl+M.
 - **Icône près de l'horloge** (parfois cachée dans la flèche `^`) : elle indique que Quasper tourne. Son menu affiche seulement « Quasper · Prêt ».
 - **Quitter** : double-clique sur `Quitter Quasper.vbs` dans le dossier de Quasper.
@@ -68,7 +68,7 @@ cours/
 
 - Un fichier `.md` (texte simple) par chapitre.
 - Les fiches sont lues **au démarrage** : quitte Quasper (`Quitter Quasper.vbs`) et relance-le après un ajout ou une modification.
-- Des fiches d'exemple sont fournies dans `cours/software-engineering/`.
+- Des fiches sont fournies : `cours/computer-network/` (Computer Network, semaines 9 à 15) et `cours/bdapp/` (BDAPP, cours 16 à 25).
 
 Plus les fiches sont courtes et précises, mieux c'est : elles sont envoyées à chaque analyse.
 
@@ -77,7 +77,7 @@ Plus les fiches sont courtes et précises, mieux c'est : elles sont envoyées à
 - **Je ne vois pas l'icône** : clique sur la flèche `^` près de l'horloge (icônes cachées). Tu peux faire glisser l'icône Quasper vers la barre pour la garder visible.
 - **La mini-fenêtre affiche `!`** : ouvre `%APPDATA%\Quasper\erreur.txt` (colle ce chemin dans la barre de l'Explorateur), la dernière erreur y est écrite.
 - **« Claude Code introuvable » ou erreur de connexion** : refais l'étape 1 (installation puis `claude` et connexion). Vérifie qu'en tapant `claude` dans un terminal, il démarre sans te redemander de te connecter.
-- **« Raccourci déjà pris par une autre application »** : une autre appli utilise déjà un des raccourcis (Ctrl+M, Ctrl+I, Alt+X, Alt+W). Les autres continuent de marcher. Ferme-la ou change son raccourci, puis relance Quasper.
+- **« Raccourci déjà pris par une autre application »** : une autre appli utilise déjà un des raccourcis (Ctrl+M, Ctrl+I, Alt+A, Alt+W). Les autres continuent de marcher. Ferme-la ou change son raccourci, puis relance Quasper.
 - **Windows SmartScreen affiche « Windows a protégé votre ordinateur »** : clique sur « Informations complémentaires » puis « Exécuter quand même ».
 - **« L'exécution de scripts est désactivée » (ExecutionPolicy)** : lance l'installation avec `Installer Quasper.cmd` (il contourne ce réglage pour l'installeur seulement), pas en ouvrant `install.ps1` directement.
 - **L'installeur dit que Node.js est introuvable** : installe la version LTS depuis https://nodejs.org puis relance l'installeur.

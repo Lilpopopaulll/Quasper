@@ -30,8 +30,8 @@ function loadCourses(dir) {
 function buildContext(coursesText) {
   if (typeof coursesText !== 'string' || !coursesText.trim()) return '';
   return [
-    'Reference course notes (Software Engineering, Sommerville: Ch10 Software Reuse, '
-    + 'Ch12 Project Management, Ch13 Software Testing, Ch14 Software Evolution). '
+    'Reference course notes (Computer Network: transport, network, link and physical layers; '
+    + 'BDAPP: foundation models, multimodal AI, RAG, LLM applications, MCP, MTL, MoE). '
     + 'If a question on screen relates to one of these courses, base your answer on these notes: '
     + 'they reflect the course\'s expected answers and terminology. Otherwise ignore them.',
     '<course_notes>',

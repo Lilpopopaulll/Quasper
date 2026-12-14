@@ -1,5 +1,5 @@
 'use strict';
-// Quasper : appli de fond (tray). Ctrl+M analyse l'écran, Ctrl+I affiche/masque la réponse.
+// Quasper : appli de fond (tray). Ctrl+M ou Alt+A analyse l'écran, Ctrl+I ou Alt+W affiche/masque la réponse.
 
 const fs = require('fs');
 const path = require('path');
@@ -130,7 +130,7 @@ function registerShortcuts() {
   const defs = [
     ['CommandOrControl+M', 'Ctrl+M', () => analyze()],
     ['CommandOrControl+I', 'Ctrl+I', () => toggleOverlay()],
-    ['Alt+X', 'Alt+X', () => analyze()],
+    ['Alt+A', 'Alt+A', () => analyze()],
     ['Alt+W', 'Alt+W', () => toggleOverlay()],
   ];
   shortcutProblems = [];
